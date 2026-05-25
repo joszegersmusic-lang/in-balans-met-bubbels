@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In Balans Met Bubbels – Business Edition</title>
+  <meta name="description" content="Een exclusieve 2-daagse retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé. 16 & 17 september · HEI15 Sint Geertruid.">
+  <meta property="og:title" content="In Balans Met Bubbels – Business Edition">
+  <meta property="og:description" content="Van blijven doorgaan... naar écht landen. Retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://plus.unsplash.com/premium_photo-1670426501171-24c87740f6a7?auto=format&fit=crop&w=1200&q=80">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f7f1e8;
+      --cream-light:  #faf6f0;
+      --cream-mid:    #ede3d5;
+      --cream-deep:   #e5d8c8;
+      --rose:         #c08075;
+      --rose-light:   #d4a09a;
+      --rose-pale:    rgba(192,128,117,0.1);
+      --rose-border:  rgba(192,128,117,0.22);
+      --rose-tag-bg:  #c4837a;
+      --tan:          #a8895a;
+      --tan-light:    #c8aa78;
+      --dark:         #1a1513;
+      --dark-mid:     #3d2e28;
+      --mid:          #7a6558;
+      --text:         #2e2420;
+      --text-mid:     #5a4a42;
+
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Alex Brush', cursive;
+      --font-sans:   'Inter', -apple-system, sans-serif;
+
+      --max-w:  1080px;
+      --nav-h:  68px;
+      --radius: 3px;
+      --ease:   0.32s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      background: var(--cream-light);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── LAYOUT ── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .section { padding: 5.5rem 0; }
+    .section--light { background: var(--cream-light); }
+    .section--cream { background: var(--cream); }
+    .section--mid   { background: var(--cream-mid); }
+    .section--dark  { background: var(--dark); }
+
+    /* ── TYPOGRAPHY ── */
+    .label {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.9rem;
+    }
+    .title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 1.4rem;
+    }
+    .title--light { color: var(--cream-light); }
+    .script { font-family: var(--font-script); color: var(--rose); font-weight: 400; }
+    .divider { width: 44px; height: 1.5px; background: var(--tan-light); opacity: 0.6; margin: 1.4rem 0; }
+    .divider--center { margin-left: auto; margin-right: auto; }
+    .divider--rose   { background: var(--rose-light); opacity: 0.7; }
+    .divider--white  { background: rgba(255,255,255,0.35); opacity: 1; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+    .btn--rose         { background: var(--rose-tag-bg); color: #fff; }
+    .btn--rose:hover   { background: var(--dark-mid); }
+    .btn--outline-rose { background: transparent; color: var(--rose); border: 1px solid var(--rose-border); }
+    .btn--outline-rose:hover { background: var(--rose-tag-bg); color: #fff; border-color: var(--rose-tag-bg); }
+    .btn--outline-dark { background: transparent; color: var(--dark); border: 1px solid rgba(42,30,24,0.25); }
+    .btn--outline-dark:hover { background: var(--dark); color: var(--cream-light); }
+    .btn--outline-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn--outline-white:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      z-index: 100;
+      transition: background var(--ease), box-shadow var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(250,246,240,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(42,30,24,0.07);
+    }
+    .nav__logo {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: #fff;
+      letter-spacing: 0.02em;
+      transition: color var(--ease);
+    }
+    .nav__logo .script { font-size: 1.4rem; }
+    .nav.scrolled .nav__logo { color: var(--dark); }
+    .nav__cta {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.48rem 1.2rem;
+      border-radius: var(--radius);
+      transition: all var(--ease);
+    }
+    .nav.scrolled .nav__cta { color: var(--rose); border-color: var(--rose-border); }
+    .nav__cta:hover { background: var(--rose-tag-bg); color: #fff !important; border-color: var(--rose-tag-bg); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #c4a090 0%, #a88070 40%, #906060 100%);
+    }
+    .hero__bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(30,12,8,0.28)  0%,
+        rgba(30,12,8,0.08)  30%,
+        rgba(30,12,8,0.62)  100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: calc(var(--nav-h) + 2rem) 0 4.5rem;
+    }
+    .hero__inner { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }
+    .hero__tag {
+      display: inline-block;
+      background: var(--rose-tag-bg);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .hero__in-balans {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 700;
+      line-height: 0.95;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .hero__met-bubbels {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      line-height: 1.1;
+      color: rgba(255,220,200,0.95);
+    }
+    .hero__divider { width: 44px; height: 1.5px; background: rgba(255,255,255,0.4); margin: 1.5rem 0; }
+    .hero__subtitle {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1.5rem;
+      max-width: 440px;
+      line-height: 1.7;
+    }
+    .hero__script-line {
+      font-family: var(--font-script);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 2.5rem;
+      line-height: 1.4;
+    }
+    .hero__meta {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero__meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.65);
+      padding: 0.5rem 1.4rem;
+      border-right: 1px solid rgba(255,255,255,0.18);
+    }
+    .hero__meta-item:first-child { padding-left: 0; }
+    .hero__meta-item:last-child  { border-right: none; }
+    .hero__meta-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+    .hero__meta-value { color: rgba(255,255,255,0.9); font-weight: 400; }
+    .hero__actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* ── INFO STRIP ── */
+    .info-strip { background: var(--cream-mid); padding: 2rem 0; border-top: 1px solid rgba(160,130,100,0.15); border-bottom: 1px solid rgba(160,130,100,0.15); }
+    .info-strip__grid { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .info-strip__item {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0.5rem 2.5rem;
+      border-right: 1px solid rgba(160,130,100,0.2);
+    }
+    .info-strip__item:last-child { border-right: none; }
+    .info-strip__icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .info-strip__label { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.2rem; }
+    .info-strip__value { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: var(--dark); }
+    .info-strip__sub   { font-size: 0.72rem; color: var(--mid); margin-top: 0.1rem; }
+
+    /* ── FULL-WIDTH IMAGE BREAK ── */
+    .img-break {
+      position: relative;
+      overflow: hidden;
+    }
+    .img-break--tall  { height: 60vh; min-height: 340px; }
+    .img-break--short { height: 42vh; min-height: 260px; }
+    .img-break img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .img-break__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .img-break__overlay--dark-bottom {
+      background: linear-gradient(to bottom, rgba(20,14,8,0.15) 0%, rgba(20,14,8,0.55) 100%);
+    }
+    .img-break__overlay--dark-center {
+      background: rgba(20,14,8,0.42);
+    }
+    .img-break__text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .img-break__script {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: rgba(255,255,255,0.92);
+      line-height: 1.35;
+    }
+    .img-break__label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,220,200,0.7);
+      margin-bottom: 1rem;
+    }
+
+    /* ── VOOR WIE ── */
+    .voor-wie {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+    .voor-wie__text .body-p { color: var(--text-mid); font-size: 0.92rem; margin-bottom: 1.1rem; line-height: 1.78; }
+    .voor-wie__checks { margin-top: 2rem; }
+    .check-item { display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 0.9rem; }
+    .check-item__icon {
+      width: 20px; height: 20px; min-width: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 0.15rem;
+    }
+    .check-item__icon svg { stroke: var(--rose); }
+    .check-item__text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+    .voor-wie__right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .voor-wie__photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 340px;
+    }
+    .voor-wie__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+    .voor-wie__quote-block {
+      background: var(--cream);
+      border-left: 2px solid var(--rose-light);
+      padding: 2rem 2rem 2rem 2.5rem;
+      position: relative;
+    }
+    .voor-wie__big-script {
+      font-family: var(--font-script);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--rose);
+      line-height: 1.35;
+    }
+
+    /* ── THREE COLUMNS ── */
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .three-col__header {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dark);
+      padding-bottom: 0.8rem;
+      border-bottom: 1.5px solid var(--tan-light);
+      margin-bottom: 1.8rem;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .check-list__item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.87rem; color: var(--text-mid); line-height: 1.6;
+    }
+    .check-list__bullet {
+      width: 18px; height: 18px; min-width: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 0.12rem;
+    }
+    .check-list__bullet svg { stroke: var(--rose); }
+    .organizer-inline { margin-bottom: 2rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--cream-deep); }
+    .organizer-inline:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .organizer-inline__script { font-family: var(--font-script); font-size: 2rem; color: var(--dark); line-height: 1.1; margin-bottom: 0.2rem; }
+    .organizer-inline__name-tag { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.8rem; }
+    .organizer-inline__desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── NA DEZE DAG ── */
+    .na-deze-dag { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; }
+    .venue-photo { border-radius: var(--radius); overflow: hidden; height: 380px; background: var(--cream-deep); }
+    .venue-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .na-text__big {
+      font-family: var(--font-script);
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--rose);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    .na-text p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.78; }
+
+    /* ── CTA ── */
+    .cta-section {
+      position: relative;
+      padding: 7rem 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-section__bg {
+      position: absolute;
+      inset: 0;
+    }
+    .cta-section__bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .cta-section__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18,10,6,0.68);
+    }
+    .cta-section .container { position: relative; z-index: 1; }
+    .cta-limited {
+      display: inline-block;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,210,195,0.85);
+      border: 1px solid rgba(192,128,117,0.35);
+      border-radius: 100px;
+      padding: 0.38rem 1.1rem;
+      margin-bottom: 1.8rem;
+    }
+    .cta-section .title { color: #fff; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.62); font-size: 0.92rem; max-width: 420px; margin: 0 auto 2.5rem; line-height: 1.78; }
+    .cta-logos { display: flex; align-items: center; justify-content: center; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .cta-logo-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+    .cta-logo-script { font-family: var(--font-script); font-size: 1.6rem; color: rgba(255,255,255,0.5); }
+    .cta-logo-tag { font-size: 0.55rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .cta-logos-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+
+    /* ── FOOTER ── */
+    .footer { background: #100c08; padding: 2rem 0; text-align: center; font-size: 0.76rem; color: rgba(250,246,240,0.28); }
+    .footer a { color: var(--rose-light); opacity: 0.6; }
+    .footer a:hover { opacity: 1; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .voor-wie    { grid-template-columns: 1fr; gap: 2.5rem; }
+      .three-col   { grid-template-columns: 1fr; gap: 2.5rem; }
+      .na-deze-dag { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .info-strip__item { padding: 0.5rem 1.2rem; }
+      .container { padding: 0 1.5rem; }
+      .section   { padding: 4rem 0; }
+      .nav       { padding: 0 1.5rem; }
+      .hero__meta-item { padding: 0.4rem 1rem; }
+      .img-break--tall  { height: 45vh; }
+      .img-break--short { height: 32vh; }
+    }
+    @media (max-width: 480px) {
+      .hero__meta { flex-direction: column; align-items: flex-start; }
+      .hero__meta-item { border-right: none; padding: 0.3rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav__logo">In Balans <span class="script">met Bubbels</span></a>
+    <a href="#interesse" class="nav__cta">Reserveer je plek</a>
+  </nav>
+
+
+  <!-- ════════════ HERO ════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <!-- Champagne glasses beside flower centerpiece — Unsplash -->
+      <img
+        src="https://images.unsplash.com/photo-1544598740-358704557d82?auto=format&fit=crop&w=1920&q=85"
+        alt="Champagne glazen naast bloemen"
+        loading="eager"
+      >
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="hero__inner">
+        <div class="hero__tag">Business Edition</div>
+        <div style="margin-bottom:0.5rem">
+          <span class="hero__in-balans">In Balans</span>
+          <span class="hero__met-bubbels">met Bubbels</span>
+        </div>
+        <div class="hero__divider"></div>
+        <div class="hero__subtitle">Retraite voor vrouwen die veel verantwoordelijkheden dragen,<br>zowel zakelijk als privé.</div>
+        <div class="hero__script-line">Van blijven doorgaan... naar écht landen</div>
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Locatie</span>
+            <span class="hero__meta-value">HEI15 – Sint Geertruid</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Datum</span>
+            <span class="hero__meta-value">16 &amp; 17 september</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Format</span>
+            <span class="hero__meta-value">2-daagse retraite</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-label">Inclusief</span>
+            <span class="hero__meta-value">Fotosessie · 3 foto's</span>
+          </div>
+        </div>
+        <div class="hero__actions">
+          <a href="#interesse" class="btn btn--rose">Reserveer je plek</a>
+          <a href="#inhoud" class="btn btn--outline-white">Meer informatie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="container">
+      <div class="info-strip__grid">
+        <div class="info-strip__item">
+          <div class="info-strip__icon">📍</div>
+          <div class="info-strip__label">Locatie</div>
+          <div class="info-strip__value">HEI15 – Sint Geertruid</div>
+        </div>
+        <div class="info-strip__item">
+          <div class="info-strip__icon">📅</div>
+          <div class="info-strip__label">Datum</div>
+          <div class="info-strip__value">16 &amp; 17 september</div>
+          <div class="info-strip__sub">2-daagse retraite</div>
+        </div>
+        <div class="info-strip__item">
+          <div class="info-strip__icon">📸</div>
+          <div class="info-strip__label">Fotosessie</div>
+          <div class="info-strip__value">Inclusief 3 foto's</div>
+        </div>
+        <div class="info-strip__item">
+          <div class="info-strip__icon">💰</div>
+          <div class="info-strip__label">Investering</div>
+          <div class="info-strip__value">€500,–</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════ VOOR WIE ════════════ -->
+  <section class="section section--light" id="voor-wie">
+    <div class="container">
+      <div class="voor-wie">
+
+        <div class="voor-wie__text reveal">
+          <div class="label">Voor jou als je</div>
+          <h2 class="title">Herken jij<br>dit gevoel?</h2>
+          <div class="divider divider--rose"></div>
+          <p class="body-p">Deze exclusieve retraite is speciaal ontwikkeld voor vrouwen die professioneel veel geven, continu schakelen en verlangen naar meer balans — zonder hun ambitie los te laten.</p>
+          <p class="body-p">Geen standaard wellnessweekend, maar een hoogwaardige ervaring waarin persoonlijke rust én professionele ontwikkeling samenkomen.</p>
+          <div class="voor-wie__checks">
+            <div class="check-item">
+              <div class="check-item__icon"><svg width="9" height="9" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="check-item__text">Altijd doorgaat en moeilijk stil kunt staan</div>
+            </div>
+            <div class="check-item">
+              <div class="check-item__icon"><svg width="9" height="9" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="check-item__text">Veel verantwoordelijkheid draagt — zakelijk én privé</div>
+            </div>
+            <div class="check-item">
+              <div class="check-item__icon"><svg width="9" height="9" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="check-item__text">Voelt dat het anders mag, maar niet weet hoe</div>
+            </div>
+            <div class="check-item">
+              <div class="check-item__icon"><svg width="9" height="9" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="check-item__text">Verlangt naar meer rust, zonder alles los te laten</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="voor-wie__right reveal" style="transition-delay:0.15s">
+          <!-- Woman with coffee / morning luxury — Unsplash -->
+          <div class="voor-wie__photo">
+            <img
+              src="https://images.unsplash.com/photo-1543759922-f81ec58cf811?auto=format&fit=crop&w=900&q=85"
+              alt="Vrouw geniet van een rustig moment"
+              loading="lazy"
+            >
+          </div>
+          <div class="voor-wie__quote-block">
+            <div class="voor-wie__big-script">
+              Van blijven doorgaan...<br>naar écht landen
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════ NATUUR BREAK ════════════ -->
+  <!-- Foggy countryside field with wildflowers — Unsplash -->
+  <div class="img-break img-break--short">
+    <img
+      src="https://images.unsplash.com/photo-1721669677040-4077e6d4b25e?auto=format&fit=crop&w=1920&q=85"
+      alt="Mistig veld met bloemen — rust en natuur"
+      loading="lazy"
+    >
+    <div class="img-break__overlay img-break__overlay--dark-bottom"></div>
+  </div>
+
+
+  <!-- ════════════ DRIE KOLOMMEN ════════════ -->
+  <section class="section section--cream" id="inhoud">
+    <div class="container">
+      <div class="three-col">
+
+        <div class="reveal">
+          <div class="three-col__header">Wat je krijgt</div>
+          <ul class="check-list">
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Rust en ruimte in je hoofd
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Inzicht in je patronen<br><em style="opacity:0.7">(overleven vs. leiden)</em>
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Praktische tools voor balans en leiderschap
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Tijd voor jezelf, zonder ruis
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Verbinding met gelijkgestemde vrouwen
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal" style="transition-delay:0.12s">
+          <div class="three-col__header">Een unieke combinatie van</div>
+          <div class="organizer-inline">
+            <div class="organizer-inline__script">dreamfield</div>
+            <div class="organizer-inline__name-tag">Loes Balk</div>
+            <p class="organizer-inline__desc">Visie, focus, leiderschap en doelen realiseren</p>
+          </div>
+          <div class="organizer-inline">
+            <div class="organizer-inline__script" style="font-size:1.6rem">Sarah de Winter</div>
+            <div class="organizer-inline__name-tag">Coaching</div>
+            <p class="organizer-inline__desc">Bewustzijn, patronen doorbreken, rust &amp; regulatie</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:0.24s">
+          <div class="three-col__header">Voor jou als je</div>
+          <ul class="check-list">
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Altijd doorgaat en moeilijk stil kunt staan
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Veel verantwoordelijkheid draagt
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Voelt dat het anders mag, maar niet weet hoe
+            </li>
+            <li class="check-list__item">
+              <div class="check-list__bullet"><svg width="8" height="8" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              Verlangt naar meer rust, zonder alles los te laten
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════ VERBINDING BREAK ════════════ -->
+  <!-- Two elegant women holding champagne glasses — Unsplash -->
+  <div class="img-break img-break--tall">
+    <img
+      src="https://plus.unsplash.com/premium_photo-1697963902023-78b78f47cc91?auto=format&fit=crop&w=1920&q=85"
+      alt="Vrouwen proosten met champagne"
+      loading="lazy"
+    >
+    <div class="img-break__overlay img-break__overlay--dark-center"></div>
+    <div class="img-break__text">
+      <div class="img-break__label">Verbinding</div>
+      <div class="img-break__script">
+        Omringd door vrouwen<br>die jou begrijpen
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════ NA DEZE DAG ════════════ -->
+  <section class="section section--mid" id="resultaat">
+    <div class="container">
+      <div class="na-deze-dag">
+
+        <!-- Table with candles and flowers — Unsplash -->
+        <div class="venue-photo reveal">
+          <img
+            src="https://images.unsplash.com/photo-1665072202409-381b92d8ec2e?auto=format&fit=crop&w=900&q=85"
+            alt="Sfeervolle tafel met kaarsen en bloemen"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="na-text reveal" style="transition-delay:0.15s">
+          <div class="label">Na deze dag</div>
+          <h2 class="title">Je gaat naar huis met</h2>
+          <div class="divider divider--rose"></div>
+          <div class="na-text__big">
+            Meer rust, helderheid en een nieuwe manier van leiden vanuit jezelf.
+          </div>
+          <p>Na deze twee dagen heb je niet alleen getankt — je hebt ook opnieuw verbinding gemaakt met wie je bent en waar je naartoe wil. Je gaat naar huis met helderheid in je keuzes, praktische tools voor balans én hernieuwde energie om vanuit jezelf te leiden.</p>
+          <div style="margin-top:2rem">
+            <a href="#interesse" class="btn btn--outline-dark">Reserveer mijn plek &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════ MEADOW BREAK ════════════ -->
+  <!-- Green meadow with lone autumn tree — Unsplash -->
+  <div class="img-break img-break--short">
+    <img
+      src="https://images.unsplash.com/photo-1758998074707-e41d5470c7b9?auto=format&fit=crop&w=1920&q=85"
+      alt="Groene weide met herfstboom — natuur en rust"
+      loading="lazy"
+    >
+    <div class="img-break__overlay img-break__overlay--dark-bottom"></div>
+  </div>
+
+
+  <!-- ════════════ INTERESSE / CTA ════════════ -->
+  <!-- Women laughing at dinner table — Unsplash / background -->
+  <section class="cta-section" id="interesse">
+    <div class="cta-section__bg">
+      <!-- Group of friends toasting with wine glasses outdoors — Unsplash -->
+      <img
+        src="https://plus.unsplash.com/premium_photo-1664910389030-3d0de1498b77?auto=format&fit=crop&w=1920&q=85"
+        alt="Vrouwen proosten samen buiten"
+        loading="lazy"
+      >
+    </div>
+    <div class="cta-section__overlay"></div>
+
+    <div class="container">
+      <div class="cta-limited reveal">Er zijn beperkte plekken beschikbaar</div>
+      <h2 class="title reveal" style="transition-delay:0.08s">Interesse?</h2>
+      <p class="reveal" style="transition-delay:0.16s">
+        Stuur een bericht voor meer info of om je plek te reserveren.<br>
+        We kijken uit naar je reactie. 💛
+      </p>
+      <a href="mailto:" class="btn btn--rose reveal" style="transition-delay:0.24s">
+        Stuur een bericht
+      </a>
+      <div class="cta-logos reveal" style="transition-delay:0.32s">
+        <div class="cta-logo-item">
+          <div class="cta-logo-script">dreamfield</div>
+          <div class="cta-logo-tag">Loes Balk</div>
+        </div>
+        <div class="cta-logos-sep"></div>
+        <div class="cta-logo-item">
+          <div class="cta-logo-script" style="font-size:1.3rem">Sarah de Winter</div>
+          <div class="cta-logo-tag">Coaching</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 In Balans Met Bubbels – Business Edition &nbsp;·&nbsp; <a href="mailto:">Contact</a></p>
+    </div>
+  </footer>
+
+
+  <script>
+    /* Navbar scroll */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* Reveal on scroll */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
