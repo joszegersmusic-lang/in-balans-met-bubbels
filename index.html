@@ -8,7 +8,7 @@
   <meta property="og:title" content="In Balans Met Bubbels – Business Edition">
   <meta property="og:description" content="Van blijven doorgaan... naar écht landen. Retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://plus.unsplash.com/premium_photo-1670426501171-24c87740f6a7?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:image" content="images/hero.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,6 +409,12 @@
     .check-list__bullet svg { stroke: var(--rose); }
     .organizer-inline { margin-bottom: 2rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--cream-deep); }
     .organizer-inline:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .organizer-inline__photo {
+      width: 68px; height: 68px; border-radius: 50%;
+      overflow: hidden; margin-bottom: 0.8rem;
+      border: 2px solid var(--rose-border);
+    }
+    .organizer-inline__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .organizer-inline__script { font-family: var(--font-script); font-size: 2rem; color: var(--dark); line-height: 1.1; margin-bottom: 0.2rem; }
     .organizer-inline__name-tag { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.8rem; }
     .organizer-inline__desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; }
@@ -425,6 +431,25 @@
       margin-bottom: 1.5rem;
     }
     .na-text p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.78; }
+
+    /* ── FOTO STRIP ── */
+    .foto-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .foto-strip__item {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+    .foto-strip__item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .foto-strip__item:hover img { transform: scale(1.04); }
 
     /* ── CTA ── */
     .cta-section {
@@ -459,12 +484,44 @@
       margin-bottom: 1.8rem;
     }
     .cta-section .title { color: #fff; margin-bottom: 1rem; }
-    .cta-section p { color: rgba(255,255,255,0.62); font-size: 0.92rem; max-width: 420px; margin: 0 auto 2.5rem; line-height: 1.78; }
+    .cta-section > .container > p { color: rgba(255,255,255,0.62); font-size: 0.92rem; max-width: 420px; margin: 0 auto 2rem; line-height: 1.78; }
     .cta-logos { display: flex; align-items: center; justify-content: center; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
     .cta-logo-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
     .cta-logo-script { font-family: var(--font-script); font-size: 1.6rem; color: rgba(255,255,255,0.5); }
     .cta-logo-tag { font-size: 0.55rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
     .cta-logos-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .contact-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #fff;
+      outline: none;
+      transition: border-color var(--ease), background var(--ease);
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,0.38); }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(192,128,117,0.6);
+      background: rgba(255,255,255,0.14);
+    }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
 
     /* ── FOOTER ── */
     .footer { background: #100c08; padding: 2rem 0; text-align: center; font-size: 0.76rem; color: rgba(250,246,240,0.28); }
@@ -480,6 +537,8 @@
       .voor-wie    { grid-template-columns: 1fr; gap: 2.5rem; }
       .three-col   { grid-template-columns: 1fr; gap: 2.5rem; }
       .na-deze-dag { grid-template-columns: 1fr; gap: 2rem; }
+      .foto-strip  { grid-template-columns: 1fr; }
+      .foto-strip__item { height: 220px; }
     }
     @media (max-width: 640px) {
       .info-strip__item { padding: 0.5rem 1.2rem; }
@@ -489,6 +548,7 @@
       .hero__meta-item { padding: 0.4rem 1rem; }
       .img-break--tall  { height: 45vh; }
       .img-break--short { height: 32vh; }
+      .contact-form__row { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .hero__meta { flex-direction: column; align-items: flex-start; }
@@ -508,10 +568,9 @@
   <!-- ════════════ HERO ════════════ -->
   <section class="hero" id="home">
     <div class="hero__bg">
-      <!-- Champagne glasses beside flower centerpiece — Unsplash -->
       <img
-        src="https://images.unsplash.com/photo-1544598740-358704557d82?auto=format&fit=crop&w=1920&q=85"
-        alt="Champagne glazen naast bloemen"
+        src="images/hero.jpg"
+        alt="Cava en glazen op terras — In Balans met Bubbels"
         loading="eager"
       >
     </div>
@@ -615,11 +674,10 @@
         </div>
 
         <div class="voor-wie__right reveal" style="transition-delay:0.15s">
-          <!-- Woman with coffee / morning luxury — Unsplash -->
           <div class="voor-wie__photo">
             <img
-              src="https://images.unsplash.com/photo-1543759922-f81ec58cf811?auto=format&fit=crop&w=900&q=85"
-              alt="Vrouw geniet van een rustig moment"
+              src="images/loes-leest.jpg"
+              alt="Sarah de Winter leest in de kas — rust en inspiratie"
               loading="lazy"
             >
           </div>
@@ -635,12 +693,11 @@
   </section>
 
 
-  <!-- ════════════ NATUUR BREAK ════════════ -->
-  <!-- Foggy countryside field with wildflowers — Unsplash -->
+  <!-- ════════════ SFEER BREAK ════════════ -->
   <div class="img-break img-break--short">
     <img
-      src="https://images.unsplash.com/photo-1721669677040-4077e6d4b25e?auto=format&fit=crop&w=1920&q=85"
-      alt="Mistig veld met bloemen — rust en natuur"
+      src="images/sfeer-tafel.jpg"
+      alt="Sfeervolle tafel met bubbels en inspiratiekaartje"
       loading="lazy"
     >
     <div class="img-break__overlay img-break__overlay--dark-bottom"></div>
@@ -681,11 +738,17 @@
         <div class="reveal" style="transition-delay:0.12s">
           <div class="three-col__header">Een unieke combinatie van</div>
           <div class="organizer-inline">
+            <div class="organizer-inline__photo">
+              <img src="images/loes.jpg" alt="Loes Balk" loading="lazy" style="object-position:center top">
+            </div>
             <div class="organizer-inline__script">dreamfield</div>
             <div class="organizer-inline__name-tag">Loes Balk</div>
             <p class="organizer-inline__desc">Visie, focus, leiderschap en doelen realiseren</p>
           </div>
           <div class="organizer-inline">
+            <div class="organizer-inline__photo">
+              <img src="images/sarah-mini.jpg" alt="Sarah de Winter" loading="lazy" style="object-position:center">
+            </div>
             <div class="organizer-inline__script" style="font-size:1.6rem">Sarah de Winter</div>
             <div class="organizer-inline__name-tag">Coaching</div>
             <p class="organizer-inline__desc">Bewustzijn, patronen doorbreken, rust &amp; regulatie</p>
@@ -720,11 +783,10 @@
 
 
   <!-- ════════════ VERBINDING BREAK ════════════ -->
-  <!-- Two elegant women holding champagne glasses — Unsplash -->
   <div class="img-break img-break--tall">
     <img
-      src="https://plus.unsplash.com/premium_photo-1697963902023-78b78f47cc91?auto=format&fit=crop&w=1920&q=85"
-      alt="Vrouwen proosten met champagne"
+      src="images/verbinding.jpg"
+      alt="Loes en Sarah — samen sterk"
       loading="lazy"
     >
     <div class="img-break__overlay img-break__overlay--dark-center"></div>
@@ -742,11 +804,10 @@
     <div class="container">
       <div class="na-deze-dag">
 
-        <!-- Table with candles and flowers — Unsplash -->
         <div class="venue-photo reveal">
           <img
-            src="https://images.unsplash.com/photo-1665072202409-381b92d8ec2e?auto=format&fit=crop&w=900&q=85"
-            alt="Sfeervolle tafel met kaarsen en bloemen"
+            src="images/locatie.jpg"
+            alt="De locatie — kas in het veld bij Sint Geertruid"
             loading="lazy"
           >
         </div>
@@ -769,12 +830,25 @@
   </section>
 
 
-  <!-- ════════════ MEADOW BREAK ════════════ -->
-  <!-- Green meadow with lone autumn tree — Unsplash -->
+  <!-- ════════════ FOTO STRIP ════════════ -->
+  <div class="foto-strip">
+    <div class="foto-strip__item">
+      <img src="images/proosten-binnen.jpg" alt="Proosten in de kas" loading="lazy">
+    </div>
+    <div class="foto-strip__item">
+      <img src="images/kaartje.jpg" alt="Inspiratiekaartje — zacht zijn met mezelf" loading="lazy">
+    </div>
+    <div class="foto-strip__item">
+      <img src="images/glas-detail.jpg" alt="Bubbels — detail" loading="lazy">
+    </div>
+  </div>
+
+
+  <!-- ════════════ PAD BREAK ════════════ -->
   <div class="img-break img-break--short">
     <img
-      src="https://images.unsplash.com/photo-1758998074707-e41d5470c7b9?auto=format&fit=crop&w=1920&q=85"
-      alt="Groene weide met herfstboom — natuur en rust"
+      src="images/pad-door-veld.jpg"
+      alt="Pad door het veld — rust en ruimte"
       loading="lazy"
     >
     <div class="img-break__overlay img-break__overlay--dark-bottom"></div>
@@ -782,13 +856,11 @@
 
 
   <!-- ════════════ INTERESSE / CTA ════════════ -->
-  <!-- Women laughing at dinner table — Unsplash / background -->
   <section class="cta-section" id="interesse">
     <div class="cta-section__bg">
-      <!-- Group of friends toasting with wine glasses outdoors — Unsplash -->
       <img
-        src="https://plus.unsplash.com/premium_photo-1664910389030-3d0de1498b77?auto=format&fit=crop&w=1920&q=85"
-        alt="Vrouwen proosten samen buiten"
+        src="images/proosten-buiten.jpg"
+        alt="Loes en Sarah proosten buiten"
         loading="lazy"
       >
     </div>
@@ -799,11 +871,25 @@
       <h2 class="title reveal" style="transition-delay:0.08s">Interesse?</h2>
       <p class="reveal" style="transition-delay:0.16s">
         Stuur een bericht voor meer info of om je plek te reserveren.<br>
-        We kijken uit naar je reactie. 💛
+        We nemen zo snel mogelijk contact met je op.
       </p>
-      <a href="mailto:" class="btn btn--rose reveal" style="transition-delay:0.24s">
-        Stuur een bericht
-      </a>
+
+      <form
+        class="contact-form reveal"
+        style="transition-delay:0.22s"
+        action="https://formspree.io/f/info@sarah-de-winter.com"
+        method="POST"
+      >
+        <div class="contact-form__row">
+          <input type="text" name="naam" placeholder="Jouw naam" required>
+          <input type="email" name="email" placeholder="E-mailadres" required>
+        </div>
+        <textarea name="bericht" placeholder="Jouw bericht..." required></textarea>
+        <button type="submit" class="btn btn--rose" style="align-self:center; margin-top:0.4rem">
+          Verstuur bericht
+        </button>
+      </form>
+
       <div class="cta-logos reveal" style="transition-delay:0.32s">
         <div class="cta-logo-item">
           <div class="cta-logo-script">dreamfield</div>
@@ -822,7 +908,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p>© 2025 In Balans Met Bubbels – Business Edition &nbsp;·&nbsp; <a href="mailto:">Contact</a></p>
+      <p>© 2025 In Balans Met Bubbels – Business Edition &nbsp;·&nbsp; <a href="mailto:info@sarah-de-winter.com">Contact</a></p>
     </div>
   </footer>
 
