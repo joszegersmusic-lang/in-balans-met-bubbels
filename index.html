@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>In Balans Met Bubbels – Business Edition</title>
-  <meta name="description" content="Een exclusieve 2-daagse retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé. 16 & 17 september · HEI15 Sint Geertruid.">
+  <meta name="description" content="Een exclusieve 3-daagse retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé. 19 t/m 21 maart 2027 · HEI15 Sint Geertruid.">
   <meta property="og:title" content="In Balans Met Bubbels – Business Edition">
   <meta property="og:description" content="Van blijven doorgaan... naar écht landen. Retraite voor vrouwen die veel verantwoordelijkheden dragen, zowel zakelijk als privé.">
   <meta property="og:type" content="website">
@@ -148,8 +148,9 @@
       letter-spacing: 0.02em;
       transition: color var(--ease);
     }
-    .nav__logo .script { font-size: 1.4rem; }
+    .nav__logo .script { font-size: 1.4rem; color: rgba(255,235,225,0.9); }
     .nav.scrolled .nav__logo { color: var(--dark); }
+    .nav.scrolled .nav__logo .script { color: var(--rose); }
     .nav__cta {
       font-size: 0.68rem;
       font-weight: 500;
@@ -451,6 +452,38 @@
     }
     .foto-strip__item:hover img { transform: scale(1.04); }
 
+    /* ── Vorige editie ── */
+    .editie__header { text-align: center; max-width: 620px; margin: 0 auto 3rem; }
+    .editie__header p { color: var(--text-mid); line-height: 1.8; }
+    /* 3 kolommen; rijhoogte = 2/3 kolombreedte, staande foto's beslaan 2 rijen */
+    .editie__grid {
+      --gap: 0.9rem;
+      --cols: 3;
+      --col: calc((min(100vw, var(--max-w)) - 4rem - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      display: grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      grid-auto-rows: calc(var(--col) * 0.667);
+      grid-auto-flow: dense;
+      gap: var(--gap);
+    }
+    .editie__item { overflow: hidden; border-radius: var(--radius); }
+    .editie__item--tall { grid-row: span 2; }
+    .editie__item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .editie__item:hover img { transform: scale(1.03); }
+    @media (max-width: 860px) {
+      .editie__grid { --cols: 2; }
+      .editie__item--wide { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      .editie__grid { --gap: 0.6rem; --col: calc((100vw - 2.5rem - var(--gap)) / 2); }
+    }
+
     /* ── CTA ── */
     .cta-section {
       position: relative;
@@ -541,18 +574,48 @@
       .foto-strip__item { height: 220px; }
     }
     @media (max-width: 640px) {
+      html { font-size: 17px; }
       .info-strip__item { padding: 0.5rem 1.2rem; }
-      .container { padding: 0 1.5rem; }
-      .section   { padding: 4rem 0; }
-      .nav       { padding: 0 1.5rem; }
+      .info-strip__value { font-size: 1.1rem; }
+      .info-strip__label { font-size: 0.65rem; }
+      .container { padding: 0 1.25rem; }
+      .section   { padding: 3.5rem 0; }
+      .nav       { padding: 0 1.25rem; }
+      .nav__logo { font-size: 1.05rem; }
+      .nav__logo .script { font-size: 1.4rem; }
+      .nav__cta  { font-size: 0.72rem; padding: 0.55rem 1rem; }
       .hero__meta-item { padding: 0.4rem 1rem; }
-      .img-break--tall  { height: 45vh; }
-      .img-break--short { height: 32vh; }
+      .hero__subtitle { font-size: 0.82rem; }
+      .hero__script-line { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+      .img-break--tall  { height: 50vh; }
+      .img-break--short { height: 36vh; }
+      .img-break__script { font-size: clamp(1.8rem, 5vw, 2.8rem); }
       .contact-form__row { grid-template-columns: 1fr; }
+      .contact-form input,
+      .contact-form textarea { font-size: 1rem; padding: 1rem 1.1rem; }
+      .label { font-size: 0.68rem; }
+      .title { font-size: clamp(2.2rem, 7vw, 3.2rem); }
+      .voor-wie__text .body-p { font-size: 1rem; }
+      .check-item__text { font-size: 0.96rem; }
+      .check-list__item { font-size: 0.96rem; }
+      .organizer-inline__desc { font-size: 0.94rem; }
+      .na-text p { font-size: 1rem; }
+      .na-text__big { font-size: clamp(1.5rem, 4vw, 2rem); }
+      .btn { font-size: 0.78rem; padding: 1rem 1.8rem; }
+      .three-col__header { font-size: 0.74rem; }
+      .voor-wie__photo { height: 280px; }
+      .venue-photo { height: 260px; }
+      .footer { font-size: 0.84rem; }
     }
     @media (max-width: 480px) {
       .hero__meta { flex-direction: column; align-items: flex-start; }
       .hero__meta-item { border-right: none; padding: 0.3rem 0; }
+      .hero__meta-value { font-size: 0.88rem; }
+      .hero__meta-label { font-size: 0.6rem; }
+      .info-strip__grid { gap: 0.5rem; }
+      .info-strip__item { padding: 0.6rem 1rem; width: 48%; border-right: none; }
+      .cta-logos { flex-direction: column; gap: 1.5rem; }
+      .cta-logos-sep { width: 40px; height: 1px; }
     }
   </style>
 </head>
@@ -569,9 +632,10 @@
   <section class="hero" id="home">
     <div class="hero__bg">
       <img
-        src="images/hero.jpg"
-        alt="Cava en glazen op terras — In Balans met Bubbels"
+        src="images/BUBBELS BOVENAAN.jpeg"
+        alt="Rust en natuur — In Balans met Bubbels"
         loading="eager"
+        style="object-position: center 60%"
       >
     </div>
     <div class="hero__overlay"></div>
@@ -592,15 +656,15 @@
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-label">Datum</span>
-            <span class="hero__meta-value">16 &amp; 17 september</span>
+            <span class="hero__meta-value">19 t/m 21 maart 2027</span>
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-label">Format</span>
-            <span class="hero__meta-value">2-daagse retraite</span>
+            <span class="hero__meta-value">3-daagse retraite</span>
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-label">Inclusief</span>
-            <span class="hero__meta-value">Fotosessie · 3 foto's</span>
+            <span class="hero__meta-value">Professionele fotoshoot · 4 foto's</span>
           </div>
         </div>
         <div class="hero__actions">
@@ -624,18 +688,18 @@
         <div class="info-strip__item">
           <div class="info-strip__icon">📅</div>
           <div class="info-strip__label">Datum</div>
-          <div class="info-strip__value">16 &amp; 17 september</div>
-          <div class="info-strip__sub">2-daagse retraite</div>
+          <div class="info-strip__value">19 t/m 21 maart 2027</div>
+          <div class="info-strip__sub">3-daagse retraite</div>
         </div>
         <div class="info-strip__item">
           <div class="info-strip__icon">📸</div>
-          <div class="info-strip__label">Fotosessie</div>
-          <div class="info-strip__value">Inclusief 3 foto's</div>
+          <div class="info-strip__label">Fotoshoot</div>
+          <div class="info-strip__value">Inclusief 4 foto's</div>
         </div>
         <div class="info-strip__item">
           <div class="info-strip__icon">💰</div>
           <div class="info-strip__label">Investering</div>
-          <div class="info-strip__value">€500,–</div>
+          <div class="info-strip__value">€850,– excl. btw</div>
         </div>
       </div>
     </div>
@@ -648,12 +712,12 @@
       <div class="voor-wie">
 
         <div class="voor-wie__text reveal">
-          <div class="label">Voor jou als je</div>
           <h2 class="title">Herken jij<br>dit gevoel?</h2>
           <div class="divider divider--rose"></div>
           <p class="body-p">Deze exclusieve retraite is speciaal ontwikkeld voor vrouwen die professioneel veel geven, continu schakelen en verlangen naar meer balans — zonder hun ambitie los te laten.</p>
           <p class="body-p">Geen standaard wellnessweekend, maar een hoogwaardige ervaring waarin persoonlijke rust én professionele ontwikkeling samenkomen.</p>
           <div class="voor-wie__checks">
+            <div class="label" style="margin-bottom:1rem">Voor jou als je</div>
             <div class="check-item">
               <div class="check-item__icon"><svg width="9" height="9" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div class="check-item__text">Altijd doorgaat en moeilijk stil kunt staan</div>
@@ -696,7 +760,7 @@
   <!-- ════════════ SFEER BREAK ════════════ -->
   <div class="img-break img-break--short">
     <img
-      src="images/sfeer-tafel.jpg"
+      src="images/BubbelsNW.jpeg"
       alt="Sfeervolle tafel met bubbels en inspiratiekaartje"
       loading="lazy"
     >
@@ -741,17 +805,19 @@
             <div class="organizer-inline__photo">
               <img src="images/loes.jpg" alt="Loes Balk" loading="lazy" style="object-position:center top">
             </div>
-            <div class="organizer-inline__script">dreamfield</div>
+            <div class="organizer-inline__script">Dreamfield</div>
             <div class="organizer-inline__name-tag">Loes Balk</div>
-            <p class="organizer-inline__desc">Visie, focus, leiderschap en doelen realiseren</p>
+            <p class="organizer-inline__desc">Loes Balk is een ervaren projectmanager die wereldwijd projecten leidde voor internationale bedrijven en lokale overheden. Via haar bedrijf Dreamfield coacht zij startende en ervaren projectleiders, met leiderschap als kern van haar aanpak: projectmanagement is een vak dat je kunt leren. Ook is Loes gecertificeerd vertrouwenspersoon. Met haar persoonlijke, praktische stijl brengt zij structuur en rust — precies de kwaliteiten die ze graag inzet als organisator van In Balans met Bubbels.</p>
+            <a href="https://dreamfield.eu" target="_blank" rel="noopener" style="display:inline-block;margin-top:0.8rem;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;border-bottom:1px solid var(--rose-border);padding-bottom:0.1rem;">dreamfield.eu →</a>
           </div>
           <div class="organizer-inline">
             <div class="organizer-inline__photo">
-              <img src="images/sarah-mini.jpg" alt="Sarah de Winter" loading="lazy" style="object-position:center">
+              <img src="images/sarahklein.jpeg" alt="Sarah de Winter" loading="lazy" style="object-position:center top">
             </div>
             <div class="organizer-inline__script" style="font-size:1.6rem">Sarah de Winter</div>
             <div class="organizer-inline__name-tag">Coaching</div>
-            <p class="organizer-inline__desc">Bewustzijn, patronen doorbreken, rust &amp; regulatie</p>
+            <p class="organizer-inline__desc">Sarah de Winter is coach voor vrouwen in intensief ouderschap, met een bijzondere focus op moeders van zorgintensieve kinderen. Ze begeleidt bij verlies, rouw en trauma, en helpt moeders die zichzelf wegcijferen weer in balans te komen. Als gecertificeerd ademcoach combineert Sarah persoonlijke ervaring met professionele expertise, in een veilige setting. Haar motto: van overleven naar leven. Diezelfde aanpak brengt ze mee als organisator van In Balans met Bubbels.</p>
+            <a href="https://sarah-de-winter.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:0.8rem;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;border-bottom:1px solid var(--rose-border);padding-bottom:0.1rem;">sarah-de-winter.com →</a>
           </div>
         </div>
 
@@ -789,11 +855,10 @@
       alt="Loes en Sarah — samen sterk"
       loading="lazy"
     >
-    <div class="img-break__overlay img-break__overlay--dark-center"></div>
-    <div class="img-break__text">
-      <div class="img-break__label">Verbinding</div>
-      <div class="img-break__script">
-        Omringd door vrouwen<br>die jou begrijpen
+    <div class="img-break__overlay img-break__overlay--dark-bottom"></div>
+    <div class="img-break__text" style="justify-content:flex-end;padding-bottom:2.5rem;">
+      <div class="img-break__script" style="font-size:clamp(1.6rem,4vw,2.8rem);white-space:nowrap;">
+        Omringd door vrouwen die jou begrijpen
       </div>
     </div>
   </div>
@@ -813,13 +878,13 @@
         </div>
 
         <div class="na-text reveal" style="transition-delay:0.15s">
-          <div class="label">Na deze dag</div>
+          <div class="label">Na de bubbels</div>
           <h2 class="title">Je gaat naar huis met</h2>
           <div class="divider divider--rose"></div>
           <div class="na-text__big">
             Meer rust, helderheid en een nieuwe manier van leiden vanuit jezelf.
           </div>
-          <p>Na deze twee dagen heb je niet alleen getankt — je hebt ook opnieuw verbinding gemaakt met wie je bent en waar je naartoe wil. Je gaat naar huis met helderheid in je keuzes, praktische tools voor balans én hernieuwde energie om vanuit jezelf te leiden.</p>
+          <p>Na deze drie dagen heb je niet alleen bijgetankt — je hebt ook opnieuw verbinding gemaakt met wie je bent en waar je naartoe wil. Je gaat naar huis met helderheid in je keuzes, praktische tools voor balans én hernieuwde energie om vanuit jezelf te leiden.</p>
           <div style="margin-top:2rem">
             <a href="#interesse" class="btn btn--outline-dark">Reserveer mijn plek &rarr;</a>
           </div>
@@ -842,6 +907,34 @@
       <img src="images/glas-detail.jpg" alt="Bubbels — detail" loading="lazy">
     </div>
   </div>
+
+
+  <!-- ════════════ VORIGE EDITIE ════════════ -->
+  <section class="section section--light" id="vorige-editie">
+    <div class="container">
+      <div class="editie__header reveal">
+        <div class="label">Terugblik</div>
+        <h2 class="title">De vorige editie</h2>
+        <div class="divider divider--rose divider--center"></div>
+        <p>Een indruk van september 2026 bij HEI15 in Sint Geertruid: goede gesprekken, ruimte om te landen en natuurlijk bubbels.</p>
+      </div>
+      <div class="editie__grid">
+        <div class="editie__item editie__item--wide"><img src="images/editie-2026/01.jpg" alt="Loes en Sarah in gesprek in de glazen kas" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/05.jpg" alt="Loes en Sarah lachend in de kas" loading="lazy"></div>
+        <div class="editie__item"><img src="images/editie-2026/03.jpg" alt="Loes en Sarah samen in het veld" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/07.jpg" alt="Sarah schenkt bubbels in" loading="lazy"></div>
+        <div class="editie__item"><img src="images/editie-2026/12.jpg" alt="Deelnemers rond de lange tafel" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/04.jpg" alt="Portret van Sarah" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/09.jpg" alt="Loes luistert aandachtig" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/02.jpg" alt="Flesje bubbels met inspiratiekaartjes" loading="lazy"></div>
+        <div class="editie__item"><img src="images/editie-2026/06.jpg" alt="Loes en Sarah kijken uit over het veld" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/13.jpg" alt="Loes en Sarah lachend op een bankje bij HEI15" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/10.jpg" alt="Bubbels inschenken aan tafel" loading="lazy"></div>
+        <div class="editie__item editie__item--tall"><img src="images/editie-2026/11.jpg" alt="Kaartje 'De diepte in' bij een flesje bubbels" loading="lazy"></div>
+        <div class="editie__item"><img src="images/editie-2026/08.jpg" alt="Loes en Sarah in het veld onder een wolkenlucht" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
 
 
   <!-- ════════════ PAD BREAK ════════════ -->
@@ -877,7 +970,7 @@
       <form
         class="contact-form reveal"
         style="transition-delay:0.22s"
-        action="https://formspree.io/f/info@sarah-de-winter.com"
+        action="https://formspree.io/f/xaqrzdkn"
         method="POST"
       >
         <div class="contact-form__row">
@@ -932,5 +1025,6 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a6f5ad35e1d4d98bbbf1616ed98a25f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
